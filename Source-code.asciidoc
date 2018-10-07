@@ -1,7 +1,9 @@
 == Selected source code examples
+:source-highlighter: highlightjs
+:source-language: java
 
-[src,java]
 .MyBean.java
+[source,java]
 ----
 import org.springframework.beans.factory.config.ConfigurableBeanFactory;
 import org.springframework.context.annotation.Bean;
@@ -24,3 +26,78 @@ public class MyBeans {
     }
 }
 ----
+
+.DemoApplicationTests.java
+[source]
+----
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.ApplicationContext;
+import org.springframework.test.context.junit4.SpringRunner;
+
+import java.text.NumberFormat;
+import java.util.Arrays;
+
+import static org.junit.Assert.*;
+
+@RunWith(SpringRunner.class)
+@SpringBootTest
+public class DemoApplicationTests {
+    @Autowired
+	private ApplicationContext ctx;
+
+    @Qualifier("defaultCurrencyFormatter")
+    @Autowired
+    private NumberFormat nf;
+
+	@Test
+	public void contextLoads() {
+        System.out.printf("There are %d beans in the application context%n",
+                          ctx.getBeanDefinitionCount());
+        String[] beanNames = ctx.getBeanDefinitionNames();
+        Arrays.stream(beanNames)
+              .forEach(System.out::println);
+        assertTrue(Arrays.asList(beanNames)
+.contains("defaultCurrencyFormatter"));
+        System.out.println(ctx.getClass().getName());
+	}
+
+    @Test
+    public void checkDefaultCurrencyFormatFromGetBean() {
+        double amount = 1234567.8901234;
+        // Requesting the bean twice gives two refs to same instance
+        NumberFormat formatter1 = ctx.getBean(
+"defaultCurrencyFormatter", NumberFormat.class);
+        NumberFormat formatter2 = ctx.getBean(
+"defaultCurrencyFormatter", NumberFormat.class);
+        System.out.println(formatter1.format(amount));
+
+        assertSame(formatter1, formatter2);
+    }
+
+    @Test
+    public void checkDefaultCurrencyFormatFromAutowiring() {
+        double amount = 1234567.8901234;
+        assertNotNull(nf);
+        System.out.println(nf.format(amount));
+    }
+
+    @Test
+    public void checkDeCurrencyFormatFromGetBean() {
+        double amount = 1234567.8901234;
+        // Requesting bean twice gives refs to separate instances
+        NumberFormat nf1 = ctx.getBean(
+"deCurrencyFormatter", NumberFormat.class);
+        System.out.println(nf1.format(amount));
+        NumberFormat nf2 = ctx.getBean(
+"deCurrencyFormatter", NumberFormat.class);
+
+        assertNotSame(nf1, nf2);
+    }
+}
+
+----
+
