@@ -39,7 +39,7 @@ While Spring works just fine with Maven, I personally prefer Gradle and am much 
 
 If you have a proxy between you and the Internet, you'll need to tell Gradle to use it. To do so, add a file called `gradle.properties` in the `~/.gradle` folder (creating it if necessary) with the following settings:
 
-[source]
+[source,groovy]
 ----
 systemProp.http.proxyHost=www.somehost.org
 systemProp.http.proxyPort=8080
