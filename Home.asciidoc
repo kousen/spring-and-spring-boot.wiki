@@ -8,8 +8,6 @@ https://twitter.com/kenkousen[@kenkousen]
 
 This document is for notes that come up during class. It's also an easy way to share code and other materials.
 
-It is shared as a Google Doc that is available to anyone with the link. The shortened link is given above.
-
 Exercises link: http://www.kousenit.com/springboot/ +
 GitHub repo for solutions: https://github.com/kousen/spring-and-spring-boot
 
