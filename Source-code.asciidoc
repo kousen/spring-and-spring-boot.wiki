@@ -138,9 +138,11 @@ public class HelloRestControllerTests {
 }
 ----
 
-.MyBean.java
+.AppConfig.java
 [source,java]
 ----
+package com.oreilly.restclient.config;
+
 import org.springframework.beans.factory.config.ConfigurableBeanFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -150,22 +152,25 @@ import java.text.NumberFormat;
 import java.util.Locale;
 
 @Configuration
-public class MyBeans {
-    @Bean
-    public NumberFormat defaultCurrencyFormatter() {
+public class AppConfig {
+
+    @Bean @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
+    public NumberFormat defaultFormat() {
         return NumberFormat.getCurrencyInstance();
     }
 
-    @Bean @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
-    public NumberFormat deCurrencyFormatter() {
+    @Bean
+    public NumberFormat deutschFormat() {
         return NumberFormat.getCurrencyInstance(Locale.GERMANY);
     }
 }
 ----
 
-.DemoApplicationTests.java
+.RestclientApplicationTests.java
 [source]
 ----
+package com.oreilly.restclient;
+
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -177,63 +182,72 @@ import org.springframework.test.context.junit4.SpringRunner;
 import java.text.NumberFormat;
 import java.util.Arrays;
 
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.*;
 import static org.junit.Assert.*;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest
-public class DemoApplicationTests {
+public class RestclientApplicationTests {
     @Autowired
-	private ApplicationContext ctx;
+    private ApplicationContext context;
 
-    @Qualifier("defaultCurrencyFormatter")
-    @Autowired
-    private NumberFormat nf;
-
-	@Test
-	public void contextLoads() {
-        System.out.printf("There are %d beans in the application context%n",
-                          ctx.getBeanDefinitionCount());
-        String[] beanNames = ctx.getBeanDefinitionNames();
-        Arrays.stream(beanNames)
-              .forEach(System.out::println);
-        assertTrue(Arrays.asList(beanNames)
-.contains("defaultCurrencyFormatter"));
-        System.out.println(ctx.getClass().getName());
-	}
+    @Autowired @Qualifier("defaultFormat")
+    private NumberFormat numberFormat;
 
     @Test
-    public void checkDefaultCurrencyFormatFromGetBean() {
-        double amount = 1234567.8901234;
-        // Requesting the bean twice gives two refs to same instance
-        NumberFormat formatter1 = ctx.getBean(
-"defaultCurrencyFormatter", NumberFormat.class);
-        NumberFormat formatter2 = ctx.getBean(
-"defaultCurrencyFormatter", NumberFormat.class);
-        System.out.println(formatter1.format(amount));
+    public void contextLoads() {
+        System.out.println("There are " + context.getBeanDefinitionCount()
+            + " beans in the application context");
 
-        assertSame(formatter1, formatter2);
+        System.out.println("The application context class is " +
+                context.getClass().getName());
+
+        String[] names = context.getBeanDefinitionNames();
+        assertThat(names, hasItemInArray("defaultFormat"));
     }
 
     @Test
-    public void checkDefaultCurrencyFormatFromAutowiring() {
-        double amount = 1234567.8901234;
-        assertNotNull(nf);
-        System.out.println(nf.format(amount));
+    public void defaultCurrencyFormat_getBean() {
+        double amount = 12345678.9012345;
+        NumberFormat nf = context.getBean("defaultFormat", NumberFormat.class);
+        String formattedCurrency = nf.format(amount);
+        assertThat(formattedCurrency, is(equalTo("$12,345,678.90")));
     }
 
     @Test
-    public void checkDeCurrencyFormatFromGetBean() {
-        double amount = 1234567.8901234;
-        // Requesting bean twice gives refs to separate instances
-        NumberFormat nf1 = ctx.getBean(
-"deCurrencyFormatter", NumberFormat.class);
-        System.out.println(nf1.format(amount));
-        NumberFormat nf2 = ctx.getBean(
-"deCurrencyFormatter", NumberFormat.class);
+    public void defaultCurrencyFormat_autowired() {
+        double amount = 12345678.9012345;
+        String formattedCurrency = numberFormat.format(amount);
+        assertThat(formattedCurrency, is(equalTo("$12,345,678.90")));
+    }
+
+    @Test
+    public void deutschCurrencyFormat_getBean() {
+        double amount = 12345678.9012345;
+        NumberFormat nf = context.getBean("deutschFormat", NumberFormat.class);
+        String formattedCurrency = nf.format(amount);
+        assertThat(formattedCurrency, is(equalTo("12.345.678,90 €")));
+    }
+
+    @Test
+    public void deutchFormat_isSingleton() {
+        NumberFormat nf1 = context.getBean("deutschFormat", NumberFormat.class);
+        NumberFormat nf2 = context.getBean("deutschFormat", NumberFormat.class);
+
+        assertSame(nf1, nf2);
+        assertEquals(nf1, nf2);
+    }
+
+    @Test
+    public void defaultFormat_isNotSingleton() {
+        NumberFormat nf1 = context.getBean("defaultFormat", NumberFormat.class);
+        NumberFormat nf2 = context.getBean("defaultFormat", NumberFormat.class);
 
         assertNotSame(nf1, nf2);
+        assertEquals(nf1, nf2);
     }
-}
 
+}
 ----
 
