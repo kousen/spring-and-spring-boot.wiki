@@ -29,7 +29,7 @@ IDES:
  ** Ultimate edition has many Spring and Spring Boot capabilities
 * Spring Tool Suite (STS) from Pivotal is based on Eclipse
 
-Everything else is self-contained, including the database. The exzmples will use the _H2_ database, which is file-based and can be created by the Spring Initializr. We will discuss how to generalize to other databases.
+Everything else is self-contained, including the database. The examples will use the _H2_ database, which is file-based and can be created by the Spring Initializr. We will discuss how to generalize to other databases.
 
 === Gradle
 
