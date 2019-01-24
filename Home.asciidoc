@@ -15,10 +15,9 @@ I will go through each exercise during class. We don't have enough time to do al
 
 Set-up info:
 
-* *Java 8* or above
- ** Java 11 works, but gives nasty warnings with Gradle
+* *Java 8* or *Java 11* (solutions use Java 11, but exercises work with either)
 * Spring 5 (requires Java 8)
-* Spring Boot 2.0
+* Spring Boot 2.1.2
 
 TIP: We will use the Spring Initializr to generate apps, so the only requirement for installation is Java 8.
 
