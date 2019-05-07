@@ -112,7 +112,7 @@ We use the more specific annotations to communicate the purpose of the class.
 * Learning Path: Reactive Spring:
 https://learning.oreilly.com/learning-paths/learning-path-reactive/9781492057215/
 
-* Learning Path: Spring and Spring Boo
+* Learning Path: Spring and Spring Boot
 https://learning.oreilly.com/learning-paths/learning-path-spring/9781492055334/
 
 * Learning Spring Boot 2.0, Greg Turnquist (Packt Publishing)
