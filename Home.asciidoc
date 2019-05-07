@@ -109,11 +109,11 @@ We use the more specific annotations to communicate the purpose of the class.
 
 == References and Resources
 
-* Reactive Spring video at Safari:
-https://www.safaribooksonline.com/library/view/reactive-spring/9781492025733/
+* Learning Path: Reactive Spring:
+https://learning.oreilly.com/learning-paths/learning-path-reactive/9781492057215/
 
-* Learning Spring and Spring Boot (learning path)
-https://www.safaribooksonline.com/library/view/learning-path-learn/9781491970836/
+* Learning Path: Spring and Spring Boo
+https://learning.oreilly.com/learning-paths/learning-path-spring/9781492055334/
 
 * Learning Spring Boot 2.0, Greg Turnquist (Packt Publishing)
 https://www.safaribooksonline.com/library/view/learning-spring-boot/9781786463784/ 
