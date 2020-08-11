@@ -104,7 +104,14 @@ The `@ComponentScan` annotation tells Spring to search the hierarchy starting at
 
 We use the more specific annotations to communicate the purpose of the class.
 
+== RESTful web services
 
+The four "principles" of REST are:
+
+* Addressable resources -- every resource has its own address (i.e., its own URL)
+* Content negotiation -- client specifies the form of the response (JSON, XML, plain, ...)
+* Uniform interface -- only verbs allowed are the HTTP verbs (GET, POST, PUT, DELETE, ...)
+* Hypermedia -- HATEOAS: Hypermedia As The Engine Of Application State
 
 
 == References and Resources
